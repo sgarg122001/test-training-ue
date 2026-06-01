@@ -34,6 +34,26 @@ var CustomImportScript = (() => {
     return to;
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __async = (__this, __arguments, generator) => {
+    return new Promise((resolve, reject) => {
+      var fulfilled = (value) => {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      };
+      var rejected = (value) => {
+        try {
+          step(generator.throw(value));
+        } catch (e) {
+          reject(e);
+        }
+      };
+      var step = (x) => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
+      step((generator = generator.apply(__this, __arguments)).next());
+    });
+  };
 
   // tools/importer/import-guarantee-page.js
   var import_guarantee_page_exports = {};
@@ -42,15 +62,15 @@ var CustomImportScript = (() => {
   });
 
   // tools/importer/parsers/hero-guarantee.js
-  function parse(element, { document }) {
+  function parse(element, { document: document2 }) {
     const bgImageContainer = element.querySelector('.absolute-fill.bg-no-repeat, [id*="heropanel"][id*="background"]');
     const bgImage = bgImageContainer ? bgImageContainer.querySelector("img") : element.querySelector(".bg-art img");
     const bgImageAlt = bgImageContainer ? bgImageContainer.getAttribute("title") || "" : "";
     const heading = element.querySelector('h2.heading-xxxl, h1.heading-xxxl, h2[class*="heading-"], h1, h2');
     const description = element.querySelector('.type-base.rte-styles, .rte-styles, [class*="type-base"]');
     const cells = [];
-    const imageCell = document.createDocumentFragment();
-    imageCell.appendChild(document.createComment(" field:image "));
+    const imageCell = document2.createDocumentFragment();
+    imageCell.appendChild(document2.createComment(" field:image "));
     if (bgImage) {
       if (bgImageAlt && !bgImage.getAttribute("alt")) {
         bgImage.setAttribute("alt", bgImageAlt);
@@ -58,17 +78,17 @@ var CustomImportScript = (() => {
       imageCell.appendChild(bgImage);
     }
     cells.push([imageCell]);
-    const textCell = document.createDocumentFragment();
-    textCell.appendChild(document.createComment(" field:text "));
+    const textCell = document2.createDocumentFragment();
+    textCell.appendChild(document2.createComment(" field:text "));
     if (heading) textCell.appendChild(heading);
     if (description) textCell.appendChild(description);
     cells.push([textCell]);
-    const block = WebImporter.Blocks.createBlock(document, { name: "hero-guarantee", cells });
+    const block = WebImporter.Blocks.createBlock(document2, { name: "hero-guarantee", cells });
     element.replaceWith(block);
   }
 
   // tools/importer/parsers/cards-feature.js
-  function parse2(element, { document }) {
+  function parse2(element, { document: document2 }) {
     const cards = element.querySelectorAll('[class*="grid-col"] > .card');
     const cells = [];
     cards.forEach((card) => {
@@ -78,13 +98,13 @@ var CustomImportScript = (() => {
       const description = card.querySelector(".pad-t-xs p.type-sm, .pad-t-xs .type-base, .pad-t-xs h5");
       const legal = card.querySelector(".type-legal");
       const cta = card.querySelector('a.btn-primary, a[class*="btn-"]');
-      const imageCell = document.createDocumentFragment();
-      imageCell.appendChild(document.createComment(" field:image "));
+      const imageCell = document2.createDocumentFragment();
+      imageCell.appendChild(document2.createComment(" field:image "));
       if (image) {
         imageCell.appendChild(image);
       }
-      const textCell = document.createDocumentFragment();
-      textCell.appendChild(document.createComment(" field:text "));
+      const textCell = document2.createDocumentFragment();
+      textCell.appendChild(document2.createComment(" field:text "));
       if (eyebrow) textCell.appendChild(eyebrow);
       if (heading) {
         const h3 = heading.closest("h3") || heading;
@@ -98,12 +118,12 @@ var CustomImportScript = (() => {
       if (cta) textCell.appendChild(cta);
       cells.push([imageCell, textCell]);
     });
-    const block = WebImporter.Blocks.createBlock(document, { name: "cards-feature", cells });
+    const block = WebImporter.Blocks.createBlock(document2, { name: "cards-feature", cells });
     element.replaceWith(block);
   }
 
   // tools/importer/parsers/columns-showcase.js
-  function parse3(element, { document }) {
+  function parse3(element, { document: document2 }) {
     const columns = element.querySelectorAll(':scope > div[class*="grid-col"], :scope > div.flex');
     const textContainer = element.querySelector(".grid-col-6:not(.zoom-on-hover), .grid-col-6.flex, div.flex.grid-col-6");
     const imageContainer = element.querySelector(".zoom-on-hover, .grid-col-6:last-child");
@@ -131,36 +151,36 @@ var CustomImportScript = (() => {
         cells.push([textCell, imageCell]);
       }
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "columns-showcase", cells });
+    const block = WebImporter.Blocks.createBlock(document2, { name: "columns-showcase", cells });
     element.replaceWith(block);
   }
 
   // tools/importer/parsers/table-comparison.js
-  function parse4(element, { document }) {
+  function parse4(element, { document: document2 }) {
     const columnFields = ["column1text", "column2text", "column3text", "column4text"];
     const table = element.querySelector("table");
     if (!table) {
-      const block2 = WebImporter.Blocks.createBlock(document, { name: "table-comparison", cells: [] });
+      const block2 = WebImporter.Blocks.createBlock(document2, { name: "table-comparison", cells: [] });
       element.replaceWith(block2);
       return;
     }
     const cells = [];
     function buildCell(cellEl, colIndex) {
-      const frag = document.createDocumentFragment();
+      const frag = document2.createDocumentFragment();
       const fieldName = columnFields[colIndex];
       const rteContent = cellEl.querySelector(".rte-styles");
       const img = cellEl.querySelector("img");
       const strong = cellEl.querySelector("strong");
       if (rteContent) {
-        frag.appendChild(document.createComment(` field:${fieldName} `));
+        frag.appendChild(document2.createComment(` field:${fieldName} `));
         frag.appendChild(rteContent.cloneNode(true));
       } else if (strong && !rteContent) {
-        frag.appendChild(document.createComment(` field:${fieldName} `));
-        const p = document.createElement("p");
+        frag.appendChild(document2.createComment(` field:${fieldName} `));
+        const p = document2.createElement("p");
         p.appendChild(strong.cloneNode(true));
         frag.appendChild(p);
       } else if (img) {
-        frag.appendChild(document.createComment(` field:${fieldName} `));
+        frag.appendChild(document2.createComment(` field:${fieldName} `));
         frag.appendChild(img.cloneNode(true));
       }
       return frag;
@@ -186,12 +206,12 @@ var CustomImportScript = (() => {
       });
       cells.push(row);
     });
-    const block = WebImporter.Blocks.createBlock(document, { name: "table-comparison", cells });
+    const block = WebImporter.Blocks.createBlock(document2, { name: "table-comparison", cells });
     element.replaceWith(block);
   }
 
   // tools/importer/parsers/accordion-faq.js
-  function parse5(element, { document }) {
+  function parse5(element, { document: document2 }) {
     const cells = [];
     const faqItems = element.querySelectorAll(":scope > .border-bottom.border-gray-300");
     if (faqItems.length > 0) {
@@ -200,13 +220,13 @@ var CustomImportScript = (() => {
         const questionText = questionBtn ? questionBtn.textContent.trim() : "";
         const answerRegion = item.querySelector('[data-comp="accordion-item-duc"]');
         const answerContent = answerRegion ? answerRegion.querySelector(".rte-styles") : null;
-        const summaryFrag = document.createDocumentFragment();
-        summaryFrag.appendChild(document.createComment(" field:summary "));
+        const summaryFrag = document2.createDocumentFragment();
+        summaryFrag.appendChild(document2.createComment(" field:summary "));
         if (questionText) {
-          summaryFrag.appendChild(document.createTextNode(questionText));
+          summaryFrag.appendChild(document2.createTextNode(questionText));
         }
-        const textFrag = document.createDocumentFragment();
-        textFrag.appendChild(document.createComment(" field:text "));
+        const textFrag = document2.createDocumentFragment();
+        textFrag.appendChild(document2.createComment(" field:text "));
         if (answerContent) {
           textFrag.appendChild(answerContent.cloneNode(true));
         }
@@ -221,13 +241,13 @@ var CustomImportScript = (() => {
           const heading = item.querySelector("h3");
           const content = item.querySelector(".rte-styles");
           if (heading || content) {
-            const summaryFrag = document.createDocumentFragment();
-            summaryFrag.appendChild(document.createComment(" field:summary "));
+            const summaryFrag = document2.createDocumentFragment();
+            summaryFrag.appendChild(document2.createComment(" field:summary "));
             if (heading) {
-              summaryFrag.appendChild(document.createTextNode(heading.textContent.trim()));
+              summaryFrag.appendChild(document2.createTextNode(heading.textContent.trim()));
             }
-            const textFrag = document.createDocumentFragment();
-            textFrag.appendChild(document.createComment(" field:text "));
+            const textFrag = document2.createDocumentFragment();
+            textFrag.appendChild(document2.createComment(" field:text "));
             if (content) {
               textFrag.appendChild(content.cloneNode(true));
             }
@@ -236,7 +256,7 @@ var CustomImportScript = (() => {
         });
       }
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "accordion-faq", cells });
+    const block = WebImporter.Blocks.createBlock(document2, { name: "accordion-faq", cells });
     element.replaceWith(block);
   }
 
@@ -276,7 +296,7 @@ var CustomImportScript = (() => {
       const { template } = payload || {};
       const sections = template && template.sections;
       if (!sections || sections.length < 2) return;
-      const document = element.ownerDocument;
+      const document2 = element.ownerDocument;
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
         const selector = section.selector;
@@ -289,14 +309,14 @@ var CustomImportScript = (() => {
         }
         if (!sectionEl) continue;
         if (section.style) {
-          const sectionMetadata = WebImporter.Blocks.createBlock(document, {
+          const sectionMetadata = WebImporter.Blocks.createBlock(document2, {
             name: "Section Metadata",
             cells: { style: section.style }
           });
           sectionEl.after(sectionMetadata);
         }
         if (i > 0) {
-          const hr = document.createElement("hr");
+          const hr = document2.createElement("hr");
           sectionEl.before(hr);
         }
       }
@@ -322,9 +342,9 @@ var CustomImportScript = (() => {
       {
         name: "columns-showcase",
         instances: [
-          "div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-accent-bg > .container > .row.flex-items-center",
-          "div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-base-bg > .container > .row.flex-items-center",
-          ".mar-t-none.pad-t-lg.bg-att-blue-000 .row.flex-items-stretch.justify-center .row.flex-items-stretch.row.flex.flex-column-sm"
+          ".pad-t-xl.pad-b-xl.bgcolor .container > .row.flex-items-center",
+          ".pad-t-xl.pad-b-xl.theme-base-bg .container > .row.flex-items-center",
+          ".bg-att-blue-000 .row.flex-column-sm"
         ]
       },
       {
@@ -333,7 +353,7 @@ var CustomImportScript = (() => {
       },
       {
         name: "accordion-faq",
-        instances: [".border-top.border-gray-300", "#seo-collapse-\\:ro\\:-button"]
+        instances: [".border-top.border-gray-300", 'button[id^="seo-collapse"]']
       }
     ],
     sections: [
@@ -442,11 +462,11 @@ var CustomImportScript = (() => {
       }
     });
   }
-  function findBlocksOnPage(document, template) {
+  function findBlocksOnPage(document2, template) {
     const pageBlocks = [];
     template.blocks.forEach((blockDef) => {
       blockDef.instances.forEach((selector) => {
-        const elements = document.querySelectorAll(selector);
+        const elements = document2.querySelectorAll(selector);
         if (elements.length === 0) {
           console.warn(`Block "${blockDef.name}" selector not found: ${selector}`);
         }
@@ -464,16 +484,38 @@ var CustomImportScript = (() => {
     return pageBlocks;
   }
   var import_guarantee_page_default = {
+    preProcess: (_0) => __async(void 0, [_0], function* ({ page }) {
+      const scroll = () => __async(void 0, null, function* () {
+        const height = yield page.evaluate(() => document.body.scrollHeight);
+        for (let pos = 0; pos <= height; pos += 400) {
+          yield page.evaluate((y) => window.scrollTo(0, y), pos);
+          yield new Promise((r) => setTimeout(r, 800));
+        }
+      });
+      yield scroll();
+      yield new Promise((r) => setTimeout(r, 3e3));
+      yield scroll();
+      yield new Promise((r) => setTimeout(r, 2e3));
+      const remaining = yield page.evaluate(
+        () => document.querySelectorAll(".lazyload-placeholder").length
+      );
+      if (remaining > 0) {
+        yield scroll();
+        yield new Promise((r) => setTimeout(r, 3e3));
+      }
+      yield page.evaluate(() => window.scrollTo(0, 0));
+      yield new Promise((r) => setTimeout(r, 500));
+    }),
     transform: (payload) => {
-      const { document, url, html, params } = payload;
-      const main = document.body;
+      const { document: document2, url, html, params } = payload;
+      const main = document2.body;
       executeTransformers("beforeTransform", main, payload);
-      const pageBlocks = findBlocksOnPage(document, PAGE_TEMPLATE);
+      const pageBlocks = findBlocksOnPage(document2, PAGE_TEMPLATE);
       pageBlocks.forEach((block) => {
         const parser = parsers[block.name];
         if (parser) {
           try {
-            parser(block.element, { document, url, params });
+            parser(block.element, { document: document2, url, params });
           } catch (e) {
             console.error(`Failed to parse ${block.name} (${block.selector}):`, e);
           }
@@ -482,10 +524,10 @@ var CustomImportScript = (() => {
         }
       });
       executeTransformers("afterTransform", main, payload);
-      const hr = document.createElement("hr");
+      const hr = document2.createElement("hr");
       main.appendChild(hr);
-      WebImporter.rules.createMetadata(main, document);
-      WebImporter.rules.transformBackgroundImages(main, document);
+      WebImporter.rules.createMetadata(main, document2);
+      WebImporter.rules.transformBackgroundImages(main, document2);
       WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
       const path = WebImporter.FileUtils.sanitizePath(
         new URL(params.originalURL).pathname.replace(/\/$/, "").replace(/\.html$/, "")
@@ -494,7 +536,7 @@ var CustomImportScript = (() => {
         element: main,
         path,
         report: {
-          title: document.title,
+          title: document2.title,
           template: PAGE_TEMPLATE.name,
           blocks: pageBlocks.map((b) => b.name)
         }

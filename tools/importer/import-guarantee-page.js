@@ -31,9 +31,9 @@ const PAGE_TEMPLATE = {
     {
       name: 'columns-showcase',
       instances: [
-        'div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-accent-bg > .container > .row.flex-items-center',
-        'div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-base-bg > .container > .row.flex-items-center',
-        '.mar-t-none.pad-t-lg.bg-att-blue-000 .row.flex-items-stretch.justify-center .row.flex-items-stretch.row.flex.flex-column-sm'
+        '.pad-t-xl.pad-b-xl.bgcolor .container > .row.flex-items-center',
+        '.pad-t-xl.pad-b-xl.theme-base-bg .container > .row.flex-items-center',
+        '.bg-att-blue-000 .row.flex-column-sm'
       ]
     },
     {
@@ -42,7 +42,7 @@ const PAGE_TEMPLATE = {
     },
     {
       name: 'accordion-faq',
-      instances: ['.border-top.border-gray-300', '#seo-collapse-\\:ro\\:-button']
+      instances: ['.border-top.border-gray-300', 'button[id^="seo-collapse"]']
     }
   ],
   sections: [
@@ -190,6 +190,36 @@ function findBlocksOnPage(document, template) {
 }
 
 export default {
+  preProcess: async ({ page }) => {
+    // AT&T uses heavy lazy-loading (IntersectionObserver + React hydration).
+    // Scroll slowly through the page multiple times to trigger all content.
+    const scroll = async () => {
+      const height = await page.evaluate(() => document.body.scrollHeight);
+      for (let pos = 0; pos <= height; pos += 400) {
+        await page.evaluate((y) => window.scrollTo(0, y), pos);
+        await new Promise((r) => setTimeout(r, 800));
+      }
+    };
+    // First scroll pass
+    await scroll();
+    await new Promise((r) => setTimeout(r, 3000));
+    // Second scroll pass (page height may have grown after first pass)
+    await scroll();
+    await new Promise((r) => setTimeout(r, 2000));
+    // Verify lazy placeholders are gone
+    const remaining = await page.evaluate(() =>
+      document.querySelectorAll('.lazyload-placeholder').length
+    );
+    if (remaining > 0) {
+      // Third pass if placeholders remain
+      await scroll();
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    // Scroll back to top
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await new Promise((r) => setTimeout(r, 500));
+  },
+
   transform: (payload) => {
     const { document, url, html, params } = payload;
 
