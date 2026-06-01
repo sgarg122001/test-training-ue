@@ -19,9 +19,36 @@
     ]
   },
   {
+    "id": "accordion-faq",
+    "components": [
+      "accordion-faq-item"
+    ]
+  },
+  {
+    "id": "cards-feature",
+    "components": [
+      "card"
+    ]
+  },
+  {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "columns-showcase",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "column",
+    "components": [
+      "text",
+      "image",
+      "button",
+      "title"
     ]
   },
   {
@@ -37,6 +64,30 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "table-comparison",
+    "components": [
+      "table-comparison-row"
+    ]
+  },
+  {
+    "id": "table-comparison-2-columns",
+    "components": [
+      "table-comparison-col-2"
+    ]
+  },
+  {
+    "id": "table-comparison-3-columns",
+    "components": [
+      "table-comparison-col-3"
+    ]
+  },
+  {
+    "id": "table-comparison-4-columns",
+    "components": [
+      "table-comparison-col-4"
     ]
   }
 ]

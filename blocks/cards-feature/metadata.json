@@ -1,0 +1,39 @@
+{
+  "variantName": "cards-feature",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-06-01T07:08:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.att.com/why-att/guarantee/",
+    "originPage": "AT&T Guarantee landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "feature-showcase",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + eyebrow + heading + description + CTA",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "service feature showcase pages",
+      "product benefit grids",
+      "4-up feature card layouts with images and CTAs"
+    ],
+    "notSuitableFor": [
+      "simple text-only card lists",
+      "icon-based feature grids without images",
+      "compact card layouts without descriptions"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/why-att/guarantee/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-06-01T07:08:00.000Z"
+  }
+}

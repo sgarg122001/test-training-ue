@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "url": "https://www.att.com/why-att/guarantee/",
+  "path": "why-att/guarantee",
+  "timestamp": "2026-06-01T07:40:39.256Z",
+  "title": "AT&T Guarantee: Reliable Connectivity & Service | AT&T",
+  "template": "guarantee-page",
+  "blocks": [
+    "hero-guarantee",
+    "cards-feature"
+  ]
+}

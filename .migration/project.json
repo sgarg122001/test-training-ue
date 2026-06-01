@@ -1,0 +1,12 @@
+{
+  "previewOrg": "sgarg122001",
+  "previewSite": "test-training-ue",
+  "type": "xwalk",
+  "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json",
+  "contentHostUrl": "author-p132499-e2076585.adobeaemcloud.com",
+  "baseUrl": "https://www.att.com/why-att/guarantee",
+  "aemSitePath": "/content/test-training-ue",
+  "aemAssetsFolderPath": "/content/dam/test-training-ue",
+  "aemSiteName": "test-training-ue",
+  "aemSiteTitle": "Training UE project"
+}

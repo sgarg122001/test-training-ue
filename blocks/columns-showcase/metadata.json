@@ -1,0 +1,39 @@
+{
+  "variantName": "columns-showcase",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-06-01T07:08:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.att.com/why-att/guarantee/",
+    "originPage": "AT&T Guarantee landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "content-showcase",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "eyebrow + heading + description + CTAs + image",
+    "buttonCount": 2,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "feature highlight sections with text and image",
+      "product/service showcase with side-by-side layout",
+      "content sections with eyebrow, heading, description, and CTAs"
+    ],
+    "notSuitableFor": [
+      "multi-row column layouts",
+      "3+ column text-only layouts",
+      "icon-based feature lists"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/why-att/guarantee/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-06-01T07:08:00.000Z"
+  }
+}

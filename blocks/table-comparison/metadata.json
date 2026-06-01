@@ -1,0 +1,39 @@
+{
+  "variantName": "table-comparison",
+  "baseBlock": "table",
+  "version": "1.0.0",
+  "created": "2026-06-01T07:08:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.att.com/why-att/guarantee/",
+    "originPage": "AT&T Guarantee landing page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "competitor-comparison",
+    "imagePattern": "icon"
+  },
+  "contentPattern": {
+    "structure": "header row + data rows with checkmarks/X marks",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "competitor comparison tables",
+      "feature availability grids",
+      "provider vs provider comparisons with check/X indicators"
+    ],
+    "notSuitableFor": [
+      "pricing tables with detailed numbers",
+      "data-heavy tables with many columns",
+      "sortable/filterable data tables"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/why-att/guarantee/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-06-01T07:08:00.000Z"
+  }
+}

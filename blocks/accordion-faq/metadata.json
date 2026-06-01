@@ -1,0 +1,40 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "version": "1.0.0",
+  "created": "2026-06-01T07:08:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.att.com/why-att/guarantee/",
+    "originPage": "AT&T Guarantee landing page",
+    "blockPosition": "bottom"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "faq",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "question heading + rich text answer",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "FAQ sections",
+      "expandable Q&A content",
+      "support/help pages with collapsible answers",
+      "terms and conditions with expandable sections"
+    ],
+    "notSuitableFor": [
+      "tabbed content layouts",
+      "image galleries",
+      "navigation menus"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/why-att/guarantee/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-06-01T07:08:00.000Z"
+  }
+}

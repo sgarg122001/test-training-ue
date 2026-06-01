@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "guarantee-page",
+      "urls": [
+        "https://www.att.com/why-att/guarantee/"
+      ],
+      "description": "AT&T guarantee promotional page showcasing service commitments and customer promises",
+      "blocks": [
+        {
+          "name": "hero-guarantee",
+          "instances": [".hero-panel.theme-dark-accent-bg"]
+        },
+        {
+          "name": "cards-feature",
+          "instances": [".row.flex-row.flex-wrap.flex-items-stretch.justify-center.justify-start-md"]
+        },
+        {
+          "name": "columns-showcase",
+          "instances": [
+            "div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-accent-bg > .container > .row.flex-items-center",
+            "div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-base-bg > .container > .row.flex-items-center",
+            ".mar-t-none.pad-t-lg.bg-att-blue-000 .row.flex-items-stretch.justify-center .row.flex-items-stretch.row.flex.flex-column-sm"
+          ]
+        },
+        {
+          "name": "table-comparison",
+          "instances": [".marketing-table-panel"]
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [".border-top.border-gray-300", "#seo-collapse-\\:ro\\:-button"]
+        }
+      ],
+      "sections": [
+        {
+          "id": "section-1-hero",
+          "name": "Hero Section",
+          "selector": ".hero-panel.theme-dark-accent-bg",
+          "style": null,
+          "blocks": ["hero-guarantee"],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2-announcement",
+          "name": "Announcement Banner",
+          "selector": ".theme-accent-bg.bgcolor.max-width-background .microbanner",
+          "style": "accent",
+          "blocks": [],
+          "defaultContent": [".overlay-heading-bottom h2", ".overlay-content-bottom .rte-styles"]
+        },
+        {
+          "id": "section-3-features",
+          "name": "Features Cards Section",
+          "selector": ".max-width-background.pad-t-lg.pad-b-lg > .container",
+          "style": null,
+          "blocks": ["cards-feature"],
+          "defaultContent": [".grid-col-10.text-center h2"]
+        },
+        {
+          "id": "section-4-internet-backup",
+          "name": "Internet Backup Section",
+          "selector": "div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-accent-bg",
+          "style": "accent",
+          "blocks": ["columns-showcase"],
+          "defaultContent": []
+        },
+        {
+          "id": "section-5-comparison",
+          "name": "Comparison Table Section",
+          "selector": ".max-width-background.pad-b-md.pad-t-md.bg-white",
+          "style": null,
+          "blocks": ["table-comparison"],
+          "defaultContent": [".marketing-table-panel h2", ".marketing-table-panel .pad-b-xs .rte-styles"]
+        },
+        {
+          "id": "section-6-business",
+          "name": "Business Section",
+          "selector": "div.max-width-background.pad-t-xl.pad-b-xl.bgcolor.theme-base-bg",
+          "style": null,
+          "blocks": ["columns-showcase"],
+          "defaultContent": []
+        },
+        {
+          "id": "section-7-testimonials",
+          "name": "Customer Testimonials Section",
+          "selector": ".mar-t-none.pad-t-lg.bg-att-blue-000",
+          "style": "accent-light",
+          "blocks": ["columns-showcase"],
+          "defaultContent": [".grid-col-10.text-center h2"]
+        },
+        {
+          "id": "section-8-faq",
+          "name": "FAQ Section",
+          "selector": ".max-width-background.pad-t-lg.pad-b-lg.bgcolor.theme-base-bg > .container",
+          "style": null,
+          "blocks": ["accordion-faq"],
+          "defaultContent": [".heading-xl"]
+        },
+        {
+          "id": "section-9-legal",
+          "name": "Legal Disclaimer Section",
+          "selector": ".container.bgcolor.theme-base-bg > .row.justify-center > .grid-col-10",
+          "style": null,
+          "blocks": [],
+          "defaultContent": ["#lgl_Legal"]
+        },
+        {
+          "id": "section-10-terms",
+          "name": "Program Terms Section",
+          "selector": "#seo-collapse-\\:ro\\:-button",
+          "style": null,
+          "blocks": ["accordion-faq"],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}
